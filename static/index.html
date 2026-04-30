@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精灵图切割工具</title>
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+
+<div id="app">
+    <!-- 工具栏 -->
+    <div id="toolbar">
+        <div class="toolbar-group">
+            <button id="btnOpen" class="btn" onclick="document.getElementById('fileInput').click()">
+                打开图片
+            </button>
+            <input type="file" id="fileInput" accept="image/png,image/jpeg,image/bmp,image/gif,image/webp" style="display:none">
+            <button id="btnDetect" class="btn btn-primary" onclick="runDetection()" disabled>流水切割</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toolbar-group">
+            <label class="toolbar-label">方块大小:</label>
+            <select id="tileSize" class="select" onchange="onTileSizeChange()">
+                <option value="16">16x16</option>
+                <option value="32">32x32</option>
+            </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toolbar-group">
+            <label class="toolbar-label">检测模式:</label>
+            <select id="detectMode" class="select" onchange="onModeChange()">
+                <option value="white">白色背景</option>
+                <option value="black">黑色包边</option>
+            </select>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toolbar-group" id="bgColorGroup">
+            <label class="toolbar-label">背景色:</label>
+            <div class="bg-color-wrap">
+                <input type="color" id="bgColorPicker" value="#ffffff" title="选择背景色" onchange="onBgColorChange()">
+                <button id="btnPickColor" class="btn btn-sm" onclick="toggleColorPick()" title="从图片吸取背景色">吸色</button>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toolbar-group">
+            <button id="btnExport" class="btn btn-success" onclick="exportAll()" disabled>导出 aseprite</button>
+        </div>
+
+        <div id="fileInfo" class="toolbar-right">未加载图片</div>
+    </div>
+
+    <!-- 主区域 -->
+    <div id="mainArea">
+        <!-- 左侧：画布 -->
+        <div id="canvasContainer">
+            <canvas id="mainCanvas"></canvas>
+            <div id="canvasPlaceholder">
+                <div class="placeholder-icon">&#x1F5BC;</div>
+                <div class="placeholder-text">点击"打开图片"加载精灵图</div>
+                <div class="placeholder-hint">支持 PNG / JPG / BMP / GIF / WebP</div>
+            </div>
+        </div>
+
+        <!-- 右侧：结果面板 -->
+        <div id="sidePanel">
+            <div class="panel-section">
+                <h3 class="panel-title">信息</h3>
+                <div id="infoContent" class="info-content">
+                    <div class="info-row"><span class="info-label">状态:</span><span id="statusText" class="info-value">等待操作</span></div>
+                    <div class="info-row"><span class="info-label">图像:</span><span id="imageSizeText" class="info-value">-</span></div>
+                    <div class="info-row"><span class="info-label">物体:</span><span id="objectCountText" class="info-value">0</span></div>
+                </div>
+            </div>
+
+            <div class="panel-section" id="objectsSection" style="display:none">
+                <h3 class="panel-title">物体预览</h3>
+                <div id="objectsList" class="objects-list"></div>
+            </div>
+
+            <div class="panel-section">
+                <h3 class="panel-title">操作日志</h3>
+                <div id="logPanel" class="log-panel">
+                    <div class="log-entry log-info">就绪，请加载图片</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部状态栏 -->
+    <div id="statusBar">
+        <span id="statusLeft">就绪</span>
+        <span id="statusRight"></span>
+    </div>
+</div>
+
+<!-- 放大预览弹窗 -->
+<div id="previewModal" class="modal" style="display:none" onclick="closePreview()">
+    <div class="modal-content">
+        <span class="modal-close">&times;</span>
+        <img id="previewImage" src="" alt="预览">
+        <div id="previewInfo" class="preview-info"></div>
+    </div>
+</div>
+
+<script src="static/app.js"></script>
+</body>
+</html>

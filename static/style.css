@@ -1,0 +1,534 @@
+/* 精灵图切割工具 - 样式表 */
+
+:root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-surface: #0f3460;
+    --bg-card: #1a1a3e;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0b0;
+    --accent: #4fc3f7;
+    --accent-hover: #29b6f6;
+    --success: #66bb6a;
+    --success-hover: #43a047;
+    --danger: #ef5350;
+    --warning: #ffa726;
+    --border: #2a2a4a;
+    --shadow: rgba(0,0,0,0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Microsoft YaHei", sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ========== 工具栏 ========== */
+#toolbar {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    gap: 6px;
+    flex-shrink: 0;
+    min-height: 48px;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.toolbar-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-right: 4px;
+}
+
+.toolbar-right {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding-right: 4px;
+}
+
+.divider {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+    margin: 0 6px;
+}
+
+/* ========== 按钮 ========== */
+.btn {
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+    background: var(--bg-surface);
+    border-color: var(--accent);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+    font-weight: 500;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+}
+
+.btn-success {
+    background: var(--success);
+    color: #000;
+    border-color: var(--success);
+    font-weight: 500;
+}
+
+.btn-success:hover:not(:disabled) {
+    background: var(--success-hover);
+}
+
+.select {
+    padding: 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+.select:focus {
+    border-color: var(--accent);
+}
+
+/* ========== 主区域 ========== */
+#mainArea {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ========== 画布容器 ========== */
+#canvasContainer {
+    flex: 1;
+    position: relative;
+    background: #0d0d1a;
+    overflow: hidden;
+}
+
+#mainCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+}
+
+#canvasPlaceholder {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.placeholder-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    opacity: 0.3;
+}
+
+.placeholder-text {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.placeholder-hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+/* ========== 右侧面板 ========== */
+#sidePanel {
+    width: 300px;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+.panel-section {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.info-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.info-label {
+    color: var(--text-secondary);
+}
+
+.info-value {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.log-panel {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.log-entry {
+    padding: 3px 6px;
+    border-radius: 2px;
+    margin-bottom: 2px;
+}
+
+.log-info { color: var(--text-secondary); }
+.log-ok { color: var(--success); background: rgba(102,187,106,0.1); }
+.log-warn { color: var(--warning); background: rgba(255,167,38,0.1); }
+.log-error { color: var(--danger); background: rgba(239,83,80,0.1); }
+
+/* ========== 物体预览列表 ========== */
+.objects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.object-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px;
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+
+.object-card:hover {
+    border-color: var(--accent);
+}
+
+.object-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.object-card-title {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.object-card-size {
+    color: var(--text-secondary);
+}
+
+.object-card-preview {
+    width: 100%;
+    aspect-ratio: 1;
+    background: #1a1a2e;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    image-rendering: pixelated;
+}
+
+.object-card-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+}
+
+.object-card-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* ========== 结果列表 ========== */
+.result-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.result-item {
+    width: 64px;
+    height: 64px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-item:hover {
+    border-color: var(--accent);
+}
+
+.result-item img {
+    max-width: 100%;
+    max-height: 100%;
+    image-rendering: pixelated;
+}
+
+.result-item .result-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.7);
+    font-size: 9px;
+    text-align: center;
+    padding: 1px;
+    color: var(--text-secondary);
+}
+
+/* ========== 模态框 ========== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    padding: 16px;
+    max-width: 90%;
+    max-height: 90%;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.modal-close {
+    position: absolute;
+    top: 4px;
+    right: 12px;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    z-index: 1;
+}
+
+.modal-close:hover {
+    color: var(--text-primary);
+}
+
+.modal-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    image-rendering: pixelated;
+    display: block;
+}
+
+.preview-info {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* ========== 状态栏 ========== */
+#statusBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 12px;
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+    min-height: 28px;
+}
+
+/* ========== 滚动条美化 ========== */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* ========== 背景色选择器 ========== */
+.bg-color-wrap {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+#bgColorPicker {
+    width: 32px;
+    height: 28px;
+    padding: 2px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--bg-card);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+#bgColorPicker:hover {
+    border-color: var(--accent);
+}
+
+.btn-sm {
+    padding: 4px 10px;
+    font-size: 12px;
+}
+
+.btn-active {
+    background: var(--warning) !important;
+    color: #000 !important;
+    border-color: var(--warning) !important;
+}
+
+/* ========== 可疑物体 ========== */
+.object-card-suspicious {
+    border-color: var(--warning) !important;
+    background: rgba(255, 167, 38, 0.06);
+}
+
+.object-card-suspicious:hover {
+    border-color: #ffcc02 !important;
+}
+
+.badge-suspicious {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 3px;
+    background: var(--warning);
+    color: #000;
+    vertical-align: middle;
+}
+
+.badge-force {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 3px;
+    background: var(--danger);
+    color: #fff;
+    vertical-align: middle;
+}
+
+.objects-group-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 6px 2px 3px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+}
+
+.objects-group-suspicious {
+    color: var(--warning);
+    border-color: rgba(255, 167, 38, 0.3);
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 768px) {
+    #sidePanel {
+        width: 240px;
+    }
+    #toolbar {
+        flex-wrap: wrap;
+    }
+}
